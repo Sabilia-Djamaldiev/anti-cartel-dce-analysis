@@ -1,66 +1,60 @@
-# Anti-Cartel Policy Preferences: Discrete Choice Experiment
+# Anti-cartel policy preferences — discrete choice experiment
 
-## Overview
+**Master's dissertation · M1 BDEEM · R / econometrics**
 
-This repository contains the R analysis developed as part of my Master's dissertation in Business Intelligence (BDEEM) at Université Marie et Louis Pasteur.
-
-The research investigates how individuals evaluate different anti-cartel enforcement policies through a Discrete Choice Experiment (DCE). Participants were asked to choose between alternative policy configurations combining different levels and mechanisms of enforcement.
-
-The analysis covers the complete workflow from data cleaning and restructuring to econometric modelling, statistical analysis and visualisation.
+This academic study examines how respondents select between alternative anti-cartel enforcement policies. It investigates **stated preferences**, not observed enforcement outcomes.
 
 ## Research question
 
-How do individuals trade off different levels and mechanisms of punitiveness in anti-cartel enforcement policies?
+How do people weigh administrative fines, evidence transmission to civil courts, and the treatment of cooperating cartel members when choosing their preferred enforcement policy?
 
-The experiment focuses on several policy dimensions, including:
+## My contribution and methodology
 
-- administrative fines
-- evidence transmission to civil courts
-- liability and compensation mechanisms associated with cooperating firms
+I developed the R analysis workflow for my dissertation, from screening survey responses to estimating conditional logit models and producing figures and summary tables.
 
-## Methodology
+1. **Screen responses:** apply informed-consent, task-completeness, reading-time and age criteria.
+2. **Prepare choice data:** reshape 12 two-alternative tasks per respondent to the long format required by the estimator; check that each choice set contains exactly one selected alternative.
+3. **Estimate models:** fit conditional logit specifications with policy attributes and interaction terms, clustering standard errors by respondent.
+4. **Report results:** produce descriptive tables, coefficient tables, odds ratios, confidence intervals, model comparisons and plots.
 
-The analysis was conducted in R and includes:
+**Analytical sample:** 458 respondents × 12 tasks = **5,496 choice decisions**. Each task contributes two policy alternatives to the long-format modelling dataset.
 
-- cleaning and quality control of survey responses
-- restructuring DCE data into long format
-- construction of experimental policy variables
-- descriptive statistics
-- conditional logit models
-- interaction effects
-- robust standard errors clustered by respondent
-- odds ratios and 95% confidence intervals
-- model comparison
-- data visualisation
+## Selected findings
 
-The final analytical sample contains 458 respondents completing 12 choice tasks each, resulting in 5,496 observed choices.
+The conditional logit estimates suggest that evidence transmission to civil courts and high administrative fines are important dimensions of the respondents' choices. Estimated odds ratios reflect **relative selection odds under the model**, conditional on the reference attributes; they are not direct estimates of real-world enforcement effects.
 
-## Tools
+![Selected conditional logit odds ratios](Figures/figure_odds_ratios.png)
 
-R · dplyr · tidyr · ggplot2 · survival · readxl · readr
+*Figure: estimated odds ratios and uncertainty intervals. Consult the model specification before interpreting individual coefficients and interactions.*
 
-## Repository structure
+## Repository guide
 
-- `analysis.R`: complete R script used for the dissertation analysis
-- `Figures/`: selected visual outputs from the analysis
+| File | Content |
+| --- | --- |
+| [`analysis.R`](analysis.R) | Survey quality checks, long-format choice sets, conditional logit models, result exports and graphics |
+| [`Figures/`](Figures/) | Selected graphical evidence |
+| [`.gitignore`](.gitignore) | Excludes local and potentially sensitive material |
 
-## Data availability
+### How to run
 
-The original survey data are not included in this repository in order to protect participant privacy and comply with research data confidentiality requirements.
+1. Install R and the packages `readxl`, `readr`, `dplyr`, `tidyr`, `ggplot2`, `survival`.
+2. Work from a directory containing `analysis.R`, `limesurvey.xlsx` and `prolific.csv`.
+3. Run `source("analysis.R")`. The script creates the `Tables/` and `Figures/` output folders.
 
-The analysis uses data collected through LimeSurvey and participant recruitment conducted through Prolific.
+**Reproducibility:** the participant-level survey exports are **not publicly available**, so the numerical results cannot be regenerated from this public repository alone. The code expects the original LimeSurvey column layout and may require adjustment for another export.
 
-## Key output
+## Limitations and reflection
 
-The conditional logit analysis examines how the different characteristics of anti-cartel policies influence the probability that a policy configuration is selected.
+- Hypothetical choices are not a measure of behaviour in real enforcement situations.
+- Recruitment and screening criteria limit generalisability.
+- Interaction terms require careful interpretation relative to the reference categories.
+- I learned to verify the consistency of choice sets before estimation and to report uncertainty alongside effect sizes.
 
-![Estimated effects of policy variables on choice probability](Figures/figure_odds_ratios.png)
+## Demonstrated skills
 
-Selected results and visualisations from this project are also presented in my professional portfolio.
+R data wrangling · Survey quality assurance · Discrete choice modelling · Econometric interpretation · Evidence-based reporting
 
-## Author
+**Author:** Sabilia Djamaldiev · Behavioral and Digital Economics for Effective Management (BDEEM), Université Marie et Louis Pasteur  
+[Professional contact](mailto:sabilia.djamaldiev@edu.univ-fcomte.fr) · [GitHub profile](https://github.com/Sabilia-Djamaldiev)
 
-Sabilia Djamaldiev  
-Master Business Intelligence  
-Behavioral & Digital Economics for Effective Management (BDEEM)  
-Université Marie et Louis Pasteur
+**Data ethics:** respondent-level survey data and Prolific identifiers are intentionally excluded.
